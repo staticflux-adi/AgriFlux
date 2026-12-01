@@ -6,10 +6,14 @@ for the MVP (approximate, not measured) and are labelled as such in the demo.
 import os
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parents[2]
-# Vercel's filesystem is read-only except /tmp; demo data is re-seeded on each cold start.
-_DEFAULT_DB = Path("/tmp/agriflux.db") if os.getenv("VERCEL") else BASE_DIR / "data" / "agriflux.db"
-DB_PATH = Path(os.getenv("AGRIFLUX_DB", _DEFAULT_DB))
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+if os.getenv("VERCEL"):
+    _DEFAULT_DB = Path("/tmp/agriflux.db")
+else:
+    _DEFAULT_DB = BASE_DIR / "data" / "agriflux.db"
+
+DB_PATH = Path(os.getenv("AGRIFLUX_DB", str(_DEFAULT_DB)))
 
 # --- Synthetic data settings ---
 RANDOM_SEED = 42
